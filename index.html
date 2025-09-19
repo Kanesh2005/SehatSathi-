@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SehatSathi – Telemedicine Prototype</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9f9;
+      margin: 0; padding: 0;
+    }
+    header {
+      background: #008cba; color: white;
+      padding: 15px; text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .hidden { display: none; }
+    .btn {
+      display: inline-block; margin: 10px; padding: 10px 20px;
+      background: #008cba; color: white; border: none; border-radius: 5px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: #005f73; }
+    .card {
+      background: white; padding: 15px; margin: 10px 0;
+      border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 { color: #005f73; }
+    select, input {
+      padding: 8px; margin: 5px 0; width: 100%;
+    }
+    .form-group { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SehatSathi – Telemedicine Prototype</h1>
+</header>
+
+<div class="container">
+
+  <!-- Login Screen -->
+  <div id="screen-login">
+    <h2>Login</h2>
+    <div class="form-group">
+      <input type="text" id="login-email" placeholder="Email">
+    </div>
+    <div class="form-group">
+      <input type="password" id="login-password" placeholder="Password">
+    </div>
+    <button class="btn" onclick="login()">Login</button>
+    <p>Don’t have an account? <a href="#" onclick="goTo('screen-register')">Register</a></p>
+  </div>
+
+  <!-- Register Screen -->
+  <div id="screen-register" class="hidden">
+    <h2>Register</h2>
+    <div class="form-group">
+      <input type="text" id="reg-name" placeholder="Full Name">
+    </div>
+    <div class="form-group">
+      <input type="text" id="reg-email" placeholder="Email">
+    </div>
+    <div class="form-group">
+      <input type="password" id="reg-password" placeholder="Password">
+    </div>
+    <button class="btn" onclick="register()">Register</button>
+    <p>Already have an account? <a href="#" onclick="goTo('screen-login')">Login</a></p>
+  </div>
+
+  <!-- Language Selection -->
+  <div id="screen-language" class="hidden">
+    <h2>Select Language</h2>
+    <button class="btn" onclick="goTo('screen-dashboard')">English</button>
+    <button class="btn" onclick="goTo('screen-dashboard')">हिन्दी</button>
+    <button class="btn" onclick="goTo('screen-dashboard')">ਪੰਜਾਬੀ</button>
+    <br><br>
+    <button class="btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="screen-dashboard" class="hidden">
+    <h2>Dashboard</h2>
+    <button class="btn" onclick="goTo('screen-doctors')">👨‍⚕️ Doctor Consultation</button>
+    <button class="btn" onclick="goTo('screen-symptom')">🤖 Symptom Checker</button>
+    <button class="btn" onclick="goTo('screen-records')">📋 Patient Records</button>
+    <button class="btn" onclick="goTo('screen-pharmacy')">💊 Pharmacy Finder</button>
+    <br><br>
+    <button class="btn" onclick="goTo('screen-language')">⬅ Back</button>
+    <button class="btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- Doctor Consultation -->
+  <div id="screen-doctors" class="hidden">
+    <h2>Available Doctors</h2>
+    <div class="card">
+      <strong>Dr. Simran Kaur</strong><br>General Physician<br>
+      <button class="btn" onclick="alert('Appointment booked with Dr. Simran!')">Book Appointment</button>
+    </div>
+    <div class="card">
+      <strong>Dr. Rajesh Sharma</strong><br>Pediatrician<br>
+      <button class="btn" onclick="alert('Appointment booked with Dr. Rajesh!')">Book Appointment</button>
+    </div>
+    <button class="btn" onclick="goTo('screen-dashboard')">⬅ Back</button>
+  </div>
+
+  <!-- Symptom Checker -->
+  <div id="screen-symptom" class="hidden">
+    <h2>Symptom Checker</h2>
+    <p>Do you have a fever?</p>
+    <button class="btn" onclick="symptomStep('feverYes')">Yes</button>
+    <button class="btn" onclick="symptomStep('feverNo')">No</button>
+    <div id="symptom-result" class="card hidden"></div>
+    <button class="btn" onclick="goTo('screen-dashboard')">⬅ Back</button>
+  </div>
+
+  <!-- Records -->
+  <div id="screen-records" class="hidden">
+    <h2>Patient Records</h2>
+    <div class="card">
+      <strong>Last Visit:</strong> Aug 2025<br>
+      <strong>Diagnosis:</strong> Viral Fever<br>
+      <strong>Prescription:</strong> Paracetamol, Rest
+    </div>
+    <div class="card">
+      <strong>Visit:</strong> July 2025<br>
+      <strong>Diagnosis:</strong> Gastric Issue<br>
+      <strong>Prescription:</strong> Antacids, Diet Control
+    </div>
+    <button class="btn" onclick="goTo('screen-dashboard')">⬅ Back</button>
+  </div>
+
+  <!-- Pharmacy Finder -->
+  <div id="screen-pharmacy" class="hidden">
+    <h2>Nearby Pharmacies</h2>
+    <div class="card">
+      <strong>Nabha Medical Store</strong><br>
+      Available: Paracetamol, ORS, Amoxicillin
+    </div>
+    <div class="card">
+      <strong>Punjab Health Pharmacy</strong><br>
+      Available: Antacids, Cough Syrup, Multivitamins
+    </div>
+    <button class="btn" onclick="goTo('screen-dashboard')">⬅ Back</button>
+  </div>
+
+</div>
+
+<script>
+  // Switch screens
+  function goTo(id) {
+    document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  // Register user
+  function register() {
+    let name = document.getElementById("reg-name").value;
+    let email = document.getElementById("reg-email").value;
+    let password = document.getElementById("reg-password").value;
+
+    if (!name || !email || !password) {
+      alert("Please fill all fields!");
+      return;
+    }
+    localStorage.setItem("user", JSON.stringify({ name, email, password }));
+    alert("Registration successful! Please login.");
+    goTo("screen-login");
+  }
+
+  // Login user
+  function login() {
+    let email = document.getElementById("login-email").value;
+    let password = document.getElementById("login-password").value;
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user && user.email === email && user.password === password) {
+      alert("Welcome, " + user.name + "!");
+      goTo("screen-language");
+    } else {
+      alert("Invalid credentials!");
+    }
+  }
+
+  // Logout
+  function logout() {
+    alert("You have logged out.");
+    goTo("screen-login");
+  }
+
+  // Symptom checker logic
+  function symptomStep(choice) {
+    let result = document.getElementById('symptom-result');
+    result.classList.remove('hidden');
+    if (choice === 'feverYes') {
+      result.innerHTML = "<strong>Suggestion:</strong> Possible viral fever. Please consult a doctor.";
+    } else {
+      result.innerHTML = "<strong>Suggestion:</strong> Mild symptoms. Monitor and rest.";
+    }
+  }
+</script>
+
+</body>
+</html>
